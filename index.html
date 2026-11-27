@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEET Mock Test – 90 Questions</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mu:#6b7280;--ac:#3b5bdb;--ok:#2f9e44;--no:#e03131;--bd:#dfe3ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161c;--card:#1e222b;--tx:#e8eaf0;--mu:#9aa3b2;--ac:#748ffc;--ok:#51cf66;--no:#ff6b6b;--bd:#323846}}
+:root[data-theme="dark"]{--bg:#14161c;--card:#1e222b;--tx:#e8eaf0;--mu:#9aa3b2;--ac:#748ffc;--ok:#51cf66;--no:#ff6b6b;--bd:#323846}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+.w{max-width:900px;margin:0 auto;padding:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 16px;border-radius:8px}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.d{background:var(--no);color:#fff;border-color:var(--no)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+#tm{font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums}#tm.lo{color:var(--no)}
+.o{display:block;width:100%;text-align:left;margin:8px 0;padding:12px}.o.s{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,transparent)}
+.o.g{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.o.b{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,transparent)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.pal button{padding:8px 0;font-size:.85rem}.pal .a{background:var(--ok);color:#fff;border-color:var(--ok)}.pal .cur{outline:2px solid var(--ac)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mu{color:var(--mu)}
+.big{font-size:2.4rem;font-weight:800}.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.st div{border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center}.hide{display:none}
+</style></head><body><div class="w">
+
+<div id="start" class="c">
+<h1 style="margin-top:0">NEET Mock Test</h1>
+<p class="mu">Morphology of Flowering Plants (Q1–45) + Breathing and Exchange of Gases (Q46–90)</p>
+<ul><li>90 questions · 360 marks · <b>120 minutes</b></li><li><b>+4</b> for each correct answer, <b>−1</b> for each wrong answer (NEET pattern), 0 if unattempted</li><li>The test auto-submits when the timer ends</li></ul>
+<button class="p" onclick="begin()">Start Test</button></div>
+
+<div id="test" class="hide">
+<div class="top"><span id="prog" class="mu"></span><span id="tm"></span><button class="d" onclick="submitT()">Submit</button></div>
+<div class="c"><div id="qn" class="mu"></div><h3 id="qt" style="margin:6px 0 10px"></h3><div id="opts"></div>
+<div class="nav"><button onclick="go(-1)">← Previous</button><button onclick="clr()">Clear</button><button class="p" onclick="go(1)">Next →</button></div></div>
+<div class="c"><b>Question Palette</b><div class="pal" id="pal" style="margin-top:8px"></div></div>
+</div>
+
+<div id="res" class="hide">
+<div class="c" style="text-align:center"><div class="mu">Your Score</div><div class="big"><span id="sc"></span> / 360</div>
+<div class="st" id="stats"></div><button class="p" style="margin-top:14px" onclick="location.reload()">Retake Test</button></div>
+<div id="rev"></div></div>
+
+</div>
+<script>
+const Q=[
+["Which of the following is a characteristic feature of the tap root system?","It develops from the radicle and persists throughout the life of the plant","It develops from the plumule","It consists only of adventitious roots","It is found exclusively in monocotyledons"],
+["Which of the following plants possesses a modified root for nitrogen fixation?","Carrot","Rhizophora","Pea","Turnip"],
+["Pneumatophores are commonly found in:","Banyan","Rhizophora","Maize","Dahlia"],
+["Which of the following is an example of a root modified for food storage?","Sweet potato","Potato","Ginger","Colocasia"],
+["The roots arising from the lower nodes of the stem in maize are called:","Prop roots","Stilt roots","Pneumatophores","Nodular roots"],
+["Which of the following is correctly matched?","Banyan – Stilt roots","Maize – Prop roots","Rhizophora – Pneumatophores","Sweet potato – Stem tuber"],
+["The stem is identified by the presence of:","Root cap and root hairs","Nodes, internodes and buds","Only underground structures","Root hairs and lateral roots"],
+["Which of the following is a stem modification used for vegetative propagation?","Carrot","Radish","Potato","Turnip"],
+["The stem tendrils of cucumber help in:","Photosynthesis","Climbing","Food storage","Protection from herbivores"],
+["Which of the following is an underground stem modification?","Sweet potato","Carrot","Ginger","Radish"],
+["In Opuntia, the stem is modified into a flattened green structure called:","Phyllode","Cladode","Phylloclade","Tendril"],
+["The stem modification found in Citrus and Bougainvillea for protection is:","Thorn","Tendril","Rhizome","Runner"],
+["Which of the following is an example of a leaf modified into a tendril?","Pea","Cucumber","Bougainvillea","Citrus"],
+["A leaf is distinguished from a stem by the absence of:","Chlorophyll","Veins","Nodes and internodes","Epidermis"],
+["In pinnately compound leaves, the leaflets are arranged:","At the tip of the petiole","Along a common axis called rachis","Directly on the stem","In a circular arrangement around the stem"],
+["Which of the following plants has palmately compound leaves?","Neem","Silk cotton","Mango","Pea"],
+["Reticulate venation is generally found in:","Monocotyledons","Dicotyledons","All plants without exception","Gymnosperms only"],
+["Which type of phyllotaxy is seen in guava?","Alternate","Opposite","Whorled","Spiral"],
+["In whorled phyllotaxy, how many leaves arise at a node?","Only one","Two","Three or more","None"],
+["Which of the following is an example of a leaf modification for protection?","Pea tendril","Cactus spine","Onion bulb","Ginger rhizome"],
+["In racemose inflorescence, the main axis:","Terminates in a flower","Continues to grow and bears flowers laterally","Stops growing after producing two flowers","Produces flowers only at the apex"],
+["In cymose inflorescence, the main axis:","Continues unlimited growth","Ends in a flower","Never produces lateral branches","Bears flowers only at the base"],
+["The arrangement of flowers in a sunflower is:","Raceme","Spike","Capitulum","Corymb"],
+["Which of the following is an example of a hypogynous flower?","Mustard","Guava","Cucumber","Sunflower"],
+["In a perigynous flower:","The ovary is superior","The ovary is inferior","The ovary is absent","The ovary is always unilocular"],
+["The floral parts in a typical flower are arranged in:","Three whorls","Four whorls","Five whorls","Two whorls"],
+["The aestivation in Calotropis is:","Valvate","Twisted","Imbricate","Vexillary"],
+["In twisted aestivation:","Margins of petals overlap one another in one direction","Petals do not overlap","One petal completely encloses all the others","Two petals are completely fused"],
+["Vexillary aestivation is characteristic of:","Solanaceae","Fabaceae","Liliaceae","Malvaceae"],
+["The stamens in a typical flower consist of:","Filament, anther and stigma","Filament, anther and connective","Anther, ovary and style","Filament, style and ovary"],
+["The condition in which stamens are attached to petals is called:","Epiphyllous","Epipetalous","Polyadelphous","Syngenesious"],
+["In mustard, the stamens are:","Monadelphous","Diadelphous","Tetradynamous","Syngenesious"],
+["Which of the following is correctly matched?","Monadelphous – Stamens united into two bundles","Diadelphous – Stamens united into one bundle","Polyadelphous – Stamens united into several bundles","Syngenesious – Filaments fused, anthers free"],
+["The gynoecium of a flower consists of:","Anther, filament and connective","Stigma, style and ovary","Sepals and petals","Ovary and stamens only"],
+["In a syncarpous gynoecium:","Carpels are free","Carpels are fused","Only one carpel is present","Ovules are absent"],
+["Marginal placentation is found in:","Tomato","Mustard","Pea","Sunflower"],
+["Axile placentation is found in:","Pea","Tomato","Dianthus","Sunflower"],
+["Free central placentation is characterised by:","Ovules attached to the central axis without septa","Ovules attached to the ovary wall","Ovules attached to the base of the ovary","Ovules arranged along the ventral suture"],
+["Basal placentation is found in:","Lemon","Dianthus","Sunflower","Pea"],
+["The fruit developing from a monocarpellary superior ovary with a single seed is typically:","Berry","Drupe","Legume","Capsule"],
+["Which of the following fruits is a false fruit?","Mango","Apple","Tomato","Pea"],
+["The edible part of coconut is primarily:","Pericarp","Mesocarp","Endosperm","Embryo"],
+["In a dicot seed, the embryonal axis is present between:","Two cotyledons","Two seed coats","Endosperm and pericarp","Plumule and seed coat only"],
+["Which of the following is a non-endospermic seed?","Castor","Maize","Pea","Coconut"],
+["Which of the following correctly matches the plant family with its characteristic feature?","Fabaceae – Vexillary aestivation and diadelphous stamens","Solanaceae – Tetradynamous stamens","Liliaceae – Marginal placentation","Fabaceae – Epiphyllous stamens"],
+["Which of the following animals exchanges gases through its moist skin?","Cockroach","Earthworm","Fish","Pigeon"],
+["In insects, the respiratory system consists of:","Gills","Lungs and alveoli","Tracheal tubes","Skin and capillaries"],
+["The primary respiratory organs in fishes are:","Lungs","Gills","Tracheae","Skin"],
+["Which of the following is correctly arranged in the pathway of air entering the human respiratory system?","Nostrils → Pharynx → Larynx → Trachea → Bronchi","Nostrils → Larynx → Pharynx → Bronchi → Trachea","Nostrils → Trachea → Pharynx → Larynx → Bronchi","Nostrils → Bronchi → Pharynx → Trachea → Larynx"],
+["The common passage for food and air is:","Larynx","Trachea","Pharynx","Bronchus"],
+["The voice box in humans is called:","Pharynx","Larynx","Bronchiole","Alveolus"],
+["The trachea is prevented from collapsing by:","Complete bony rings","C-shaped cartilaginous rings","Smooth muscle only","Elastic fibres only"],
+["The branching of the trachea into primary bronchi occurs approximately at the level of:","Fourth thoracic vertebra","Sixth cervical vertebra","First lumbar vertebra","Second cervical vertebra"],
+["The lungs are covered by a double-layered membrane called:","Pericardium","Pleura","Peritoneum","Meninges"],
+["The pleural fluid mainly helps in:","Oxygen transport","Reducing friction during lung movements","Preventing gas exchange","Producing surfactant"],
+["The conducting part of the respiratory system extends from:","Nostrils to alveoli","Nostrils to terminal bronchioles","Alveoli to bronchi","Larynx to alveoli only"],
+["Which of the following is NOT a function of the conducting part of the respiratory system?","Humidifying air","Filtering air","Warming air","Exchange of gases"],
+["The respiratory part of the human respiratory system includes:","Trachea and bronchi","Bronchi and terminal bronchioles","Alveoli and their ducts","Nasal cavity and pharynx"],
+["The number of alveoli in the human lungs is approximately:","30 million","300 million","3 million","3 billion"],
+["The total surface area available for gas exchange in human lungs is approximately:","7 m²","17 m²","70 m²","700 m²"],
+["During inspiration in humans, the diaphragm:","Relaxes and becomes dome-shaped","Contracts and flattens","Remains unchanged","Moves upwards"],
+["During inspiration, the external intercostal muscles:","Relax and decrease thoracic volume","Contract and elevate the ribs","Contract and depress the ribs","Remain inactive"],
+["The volume of air inspired or expired during normal breathing is called:","Inspiratory reserve volume","Expiratory reserve volume","Tidal volume","Residual volume"],
+["The normal tidal volume of a healthy adult human is approximately:","100 mL","500 mL","1,500 mL","3,000 mL"],
+["The additional volume of air that can be inspired forcibly after normal inspiration is:","Expiratory reserve volume","Inspiratory reserve volume","Residual volume","Tidal volume"],
+["The additional volume of air that can be expired forcibly after normal expiration is:","Inspiratory reserve volume","Tidal volume","Expiratory reserve volume","Residual volume"],
+["The volume of air remaining in the lungs after forceful expiration is:","Tidal volume","Inspiratory reserve volume","Expiratory reserve volume","Residual volume"],
+["Which of the following is correctly represented by vital capacity?","TV + RV","IRV + TV + ERV","ERV + RV","IRV + RV"],
+["Functional residual capacity is equal to:","TV + IRV","IRV + ERV","ERV + RV","TV + RV"],
+["The approximate total lung capacity of a healthy adult human is:","1,000–1,200 mL","2,000–2,500 mL","5,000–6,000 mL","500–700 mL"],
+["The exchange of gases across the respiratory membrane occurs mainly by:","Active transport","Facilitated diffusion","Simple diffusion","Osmosis"],
+["The respiratory membrane consists of:","Alveolar epithelium, basement membrane and capillary endothelium","Cartilage, smooth muscle and connective tissue","Pleura and diaphragm","Tracheal epithelium and cartilage"],
+["The partial pressure of oxygen in atmospheric air at sea level is approximately:","40 mm Hg","104 mm Hg","159 mm Hg","760 mm Hg"],
+["The partial pressure of oxygen in alveolar air is approximately:","40 mm Hg","104 mm Hg","159 mm Hg","760 mm Hg"],
+["The partial pressure of carbon dioxide in alveolar air is approximately:","0.3 mm Hg","20 mm Hg","40 mm Hg","104 mm Hg"],
+["Oxygen moves from alveoli into blood because:","Oxygen partial pressure is higher in blood than alveoli","Oxygen partial pressure is higher in alveoli than deoxygenated blood","Carbon dioxide concentration is higher in alveoli","Haemoglobin actively pumps oxygen"],
+["Approximately what percentage of oxygen is transported by haemoglobin in the blood?","3%","20%","70%","97%"],
+["Oxygen combines with haemoglobin to form:","Carbaminohaemoglobin","Oxyhaemoglobin","Carboxyhaemoglobin","Bicarbonate"],
+["The formation of oxyhaemoglobin is favoured in the lungs by:","Low pO₂ and high pCO₂","High pO₂ and low pCO₂","Low pO₂ and low temperature only","High pCO₂ and low pH"],
+["Approximately what percentage of carbon dioxide is transported as bicarbonate ions?","7%","20–25%","70%","97%"],
+["Carbon dioxide is transported in blood mainly in the form of:","Carbon monoxide","Bicarbonate ions","Oxyhaemoglobin","Dissolved oxygen"],
+["The enzyme that catalyses the conversion of carbon dioxide and water into carbonic acid is:","Pepsin","Carbonic anhydrase","Amylase","Trypsin"],
+["The dissociation of oxyhaemoglobin in tissues is favoured by:","High pO₂, low pCO₂ and high pH","Low pO₂, high pCO₂ and low pH","High pO₂ and low temperature","High pH and low carbon dioxide"],
+["Which factor favours the binding of oxygen to haemoglobin in the alveoli?","High pCO₂","Low pO₂","High pO₂","High hydrogen ion concentration"],
+["The respiratory rhythm centre is primarily located in the:","Cerebellum","Medulla oblongata","Hypothalamus","Cerebrum"],
+["The pneumotaxic centre, which can moderate the respiratory rhythm, is located in the:","Medulla","Pons","Spinal cord","Cerebellum"],
+["Asthma is primarily characterised by:","Permanent destruction of alveolar walls","Inflammation and narrowing of airways","Fluid accumulation in pleural cavity","Complete loss of respiratory muscles"],
+["Emphysema is a condition in which:","Alveolar walls are damaged, reducing respiratory surface","Bronchi are completely replaced by cartilage","The diaphragm becomes permanently contracted","Oxygen transport stops in blood"],
+["Which of the following is a major cause of emphysema?","Excessive intake of carbohydrates","Cigarette smoking","Lack of dietary proteins","Excessive water intake"],
+["Occupational respiratory disorders are commonly associated with:","Exposure to dust in industries","Lack of exercise","Excessive sleeping","High carbohydrate intake"]];
+const K="ACBABCBCBCCAACBBBBCBBBCAABAABBBCCBBCBACBBCACA"+"BCBACBBABBBDCBCBBCBBCDBCCCACBCBDBBCBBBCBBBABA";
+const A=[],L="ABCD";let cur=0,end=0,iv,done=false;
+const $=i=>document.getElementById(i);
+function fmt(s){return String(Math.floor(s/60)).padStart(3,"0").slice(1)+":"+String(s%60).padStart(2,"0")}
+function begin(){$("start").classList.add("hide");$("test").classList.remove("hide");end=Date.now()+120*60000;
+tick();iv=setInterval(tick,1000);pal();show()}
+function tick(){let r=Math.max(0,Math.round((end-Date.now())/1000));$("tm").textContent=fmt(r);$("tm").className=r<600?"lo":"";if(r<=0)finish()}
+function show(){const q=Q[cur];$("qn").textContent="Question "+(cur+1)+" of 90 · "+(cur<45?"Morphology of Flowering Plants":"Breathing and Exchange of Gases");
+$("qt").textContent=(cur+1)+". "+q[0];
+$("opts").innerHTML=q.slice(1).map((o,i)=>`<button class="o ${A[cur]===i?"s":""}" onclick="pick(${i})">${L[i]}) ${o}</button>`).join("");
+$("prog").textContent="Answered: "+A.filter(x=>x!==undefined).length+"/90";pal()}
+function pal(){$("pal").innerHTML=Q.map((_,i)=>`<button class="${A[i]!==undefined?"a":""} ${i===cur?"cur":""}" onclick="cur=${i};show()">${i+1}</button>`).join("")}
+function pick(i){A[cur]=i;show()}
+function clr(){delete A[cur];show()}
+function go(d){cur=Math.min(89,Math.max(0,cur+d));show();scrollTo(0,0)}
+function submitT(){const n=A.filter(x=>x!==undefined).length;if(confirm("You have answered "+n+" of 90 questions. Submit the test now?"))finish()}
+function finish(){if(done)return;done=true;clearInterval(iv);$("test").classList.add("hide");$("res").classList.remove("hide");
+let c=0,w=0,u=0,h="";
+Q.forEach((q,i)=>{const k=L.indexOf(K[i]),a=A[i];let st;
+if(a===undefined){u++;st='<span class="mu">Unattempted (0)</span>'}else if(a===k){c++;st='<span style="color:var(--ok)">Correct (+4)</span>'}else{w++;st='<span style="color:var(--no)">Wrong (−1)</span>'}
+h+=`<div class="c"><div class="mu">Q${i+1} · ${st}</div><h4 style="margin:6px 0">${q[0]}</h4>`+q.slice(1).map((o,j)=>`<div class="o ${j===k?"g":(j===a?"b":"")}" style="cursor:default">${L[j]}) ${o}${j===k?" ✓":""}${j===a&&j!==k?" (your answer)":""}</div>`).join("")+`</div>`});
+const s=c*4-w;$("sc").textContent=s;
+$("stats").innerHTML=`<div><b>${c}</b><br>Correct</div><div><b>${w}</b><br>Wrong</div><div><b>${u}</b><br>Unattempted</div><div><b>${Math.round(c/90*100)}%</b><br>Accuracy (of 90)</div><div><b>${c*4}</b><br>Marks gained</div><div><b>−${w}</b><br>Negative marks</div>`;
+$("rev").innerHTML="<h3>Answer Review</h3>"+h;scrollTo(0,0)}
+</script></body></html>
